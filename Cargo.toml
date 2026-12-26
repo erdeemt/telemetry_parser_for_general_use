@@ -1,0 +1,13 @@
+[package]
+name = "telemetry_packet"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A small no_std parser for CRC-checked telemetry packets"
+license = "MIT"
+repository = "https://github.com/erdeemt/telemetry_parser_for_general_use"
+readme = "README.md"
+keywords = ["telemetry", "parser", "crc", "embedded", "uart"]
+categories = ["embedded", "no-std", "parser-implementations"]
+
+[dependencies]
