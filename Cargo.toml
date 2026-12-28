@@ -11,3 +11,6 @@ keywords = ["telemetry", "parser", "crc", "embedded", "uart"]
 categories = ["embedded", "no-std", "parser-implementations"]
 
 [dependencies]
+
+[dev-dependencies]
+proptest = "1.11.0"

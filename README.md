@@ -1,6 +1,6 @@
 # telemetry_packet
 
-A small Rust library for reading telemetry packets from raw bytes. It checks the sync bytes, the length and the CRC, then gives you the packet id and the payload.
+A small Rust library for reading telemetry packets from raw bytes. It checks the sync bytes, the length and the CRC, then gives you the packet id and the payload. It can build packets too.
 
 It is `no_std`, has no dependencies and never allocates. The payload you get back is a slice of your own buffer, so nothing is copied.
 
@@ -28,15 +28,13 @@ telemetry_packet = { git = "https://github.com/erdeemt/telemetry_parser_for_gene
 ```
 
 ```rust
-use telemetry_packet::{crc16, parse};
+use telemetry_packet::{encode, parse};
 
 fn main() {
-    // id = 1, length = 2, payload = 10 20
-    let mut packet = [0xAA, 0x55, 0x01, 0x02, 0x10, 0x20, 0, 0];
-    let crc = crc16(&packet[2..6]);
-    packet[6..].copy_from_slice(&crc.to_be_bytes());
+    let mut buf = [0u8; 32];
+    let n = encode(1, &[0x10, 0x20], &mut buf).unwrap();
 
-    match parse(&packet) {
+    match parse(&buf[..n]) {
         Ok(frame) => println!("id {}: {:?}", frame.id, frame.payload),
         Err(e) => println!("bad packet: {e:?}"),
     }
@@ -47,10 +45,10 @@ fn main() {
 
 ## What's next
 
-- [ ] Encoder: build a packet from an id and a payload
+- [x] Encoder: build a packet from an id and a payload
 - [ ] Ring buffer for incoming bytes
 - [ ] Stream parser that handles packets arriving in pieces
-- [ ] Fuzz testing with random and broken input
+- [x] Property tests with random and broken input
 - [ ] Sending and receiving over UART on real hardware
 
 ## License
